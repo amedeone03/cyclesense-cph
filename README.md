@@ -13,7 +13,7 @@
 
 *DTU 02807 · Computational Tools for Data Science · Autumn 2026*
 
-[**Explore the notebook**](notebooks/analysis.ipynb) · [**Report draft**](report/report.pdf) · [**Research documentation**](docs/) · [**Reproducibility**](docs/reproducibility.md)
+[**Explore the notebook**](notebooks/analysis.ipynb) · [**Report**](report/report.pdf) · [**Research documentation**](docs/) · [**Reproducibility**](docs/reproducibility.md)
 
 </div>
 
@@ -195,7 +195,7 @@ The last recorded audit executed all 14 code cells in a clean Python 3.14 enviro
 | Resource | Purpose |
 | --- | --- |
 | [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb) | Complete executable academic walkthrough |
-| [`report/report.tex`](report/report.tex) / [`report/report.pdf`](report/report.pdf) | **Report draft** for team editing |
+| [`report/report.tex`](report/report.tex) / [`report/report.pdf`](report/report.pdf) | Course report |
 | [`docs/research_plan.md`](docs/research_plan.md) | Hypotheses, assumptions and evaluation design |
 | [`docs/m3_communities.md`](docs/m3_communities.md) | Exact Jaccard, verified LSH and Louvain |
 | [`docs/exact_optimization.md`](docs/exact_optimization.md) | Certified greedy–MILP benchmark |
@@ -213,7 +213,7 @@ src/cyclesense/             Algorithms and graph/plot utilities
 scripts/                    Experiment, validation and export commands
 notebooks/analysis.ipynb    Final research notebook
 notebooks/assets/           Portable validated result tables
-report/                     Report DRAFT, PDF and figures
+report/                     Course report, PDF and figures
 docs/                       Detailed methodological records
 configs/                    Parameters, seeds and provenance manifest
 snapshots/                  Frozen municipal Trafiktal (CC0)
@@ -245,17 +245,7 @@ The full saved-results consistency check is `python scripts/validate_results.py`
 
 The pilot boundary cuts off journeys; OD pairs are sampled rather than observed; alternative routes are simulated; missing OSM cycleway tags do not establish absence of facilities; and neither high Shapley attribution nor high selection frequency proves real-world installation value. **These limitations are part of the findings, not implementation errors.**
 
-## For teammates — report handover
-
-**Implementation and computational experiments are complete.** The academic report is intentionally a **draft** for the group to revise and submit.
-
-1. Open [`report/report.tex`](report/report.tex) and [the compiled draft](report/report.pdf). Use the [notebook](notebooks/analysis.ipynb) and the `docs/` records to verify claims and reuse figures.
-2. Replace **`[Group member names]`** and the individual-contributions placeholder with real names and accurate descriptions. No names or contributions have been invented.
-3. Recompile the PDF and check the **rendered** non-whitespace character count. The official 2026 limits are **11,000** for four members and **12,500** for five. The last conservative audit reported about **10,937 characters including the contribution appendix**, leaving little space at the four-person limit. `scripts/count_report.py` is a LaTeX-source proxy and can **undercount figure labels**.
-4. Review the report's five figures, references, mathematical explanations, and negative results. The draft is **six pages**; the final team should assess conciseness and visual readability.
-5. Build and verify the final hand-in package after edits. **GitHub is not the DTU Learn submission.** The project deadline is **4 December 2026 at 23:59**.
-
-For the report, focus on the central argument: **greedy solves the simulated coverage problem well; LSH provides a computational speed trade-off; Louvain's diversity reweighting is not a consistent gain; and the assumptions behind simulated routes limit real-world interpretation.**
+GitHub is not the DTU Learn submission. The project deadline is **4 December 2026 at 23:59**.
 
 ---
 

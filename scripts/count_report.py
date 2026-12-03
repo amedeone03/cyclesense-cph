@@ -1,11 +1,11 @@
 """Count report text the way the Autumn 2026 brief specifies.
 
-The brief caps the report at 11,000 characters excluding white space
-(12,500 for a group of five). This count includes the title, body,
-captions, mathematics, and references. It excludes the contribution
-appendix, which the brief allows to sit with the notebook. Figure
-drawings are not text. LaTeX commands are not counted; their visible
-arguments are.
+The brief caps the report at 11,000 characters excluding white space,
+or 12,500 for a group of five. This project is a group of five.
+The count includes the title, body, captions, mathematics, and
+references. It excludes the contribution appendix, which the brief
+allows to sit with the notebook. Figure drawings are not text.
+LaTeX commands are not counted; their visible arguments are.
 """
 
 from __future__ import annotations
@@ -66,8 +66,8 @@ def counts(source: str) -> dict[str, int]:
         "report_plus_appendix": report_characters + appendix_characters,
         "limit_group_of_four": LIMIT,
         "limit_group_of_five": LIMIT_GROUP_OF_FIVE,
-        "margin_under_group_of_four": LIMIT - report_characters,
-        "margin_if_appendix_is_included": LIMIT - (report_characters + appendix_characters),
+        "margin_under_group_of_five": LIMIT_GROUP_OF_FIVE - report_characters,
+        "margin_if_appendix_is_included": LIMIT_GROUP_OF_FIVE - (report_characters + appendix_characters),
     }
 
 
@@ -76,8 +76,8 @@ def main() -> None:
     destination = ROOT / "report" / "character_count.json"
     destination.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
-    if result["report_plus_appendix"] > LIMIT:
-        raise SystemExit("Report plus appendix exceeds 11,000 characters excluding white space.")
+    if result["report_characters_excluding_space"] > LIMIT_GROUP_OF_FIVE:
+        raise SystemExit("Report exceeds 12,500 characters excluding white space.")
 
 
 if __name__ == "__main__":

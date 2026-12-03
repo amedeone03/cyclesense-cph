@@ -25,7 +25,11 @@
 
 \title{\textbf{CycleSense CPH}\\[0.35em]
 \large Simulated-route coverage for bicycle counters\\ in central Copenhagen}
-\author{[Group member names]}
+\author{Amedeo Bozzoli\\ s263443\\[0.35em]
+Christian Deluca\\ s263020\\[0.35em]
+Yanpei Huang\\ s252637\\[0.35em]
+Chen Hou\\ s252675\\[0.35em]
+Yilan Hou\\ s252752}
 \date{DTU 02807, Computational Tools for Data Science, Autumn 2026}
 
 \begin{document}
@@ -79,6 +83,8 @@ SciPy passes the model to HiGHS. A run is optimal only when the solver says so, 
 
 Similarity treats each route as its set of physical-segment identifiers. Exact overlap is the Jaccard index \(J(A,B)=|A\cap B|/|A\cup B|\). MinHash replaces each set by a signature whose row-wise agreement estimates Jaccard \cite{broder}. Banding returns pairs that collide in a band. Those pairs are candidates. Exact Jaccard is then computed, and a pair is kept only when it meets the threshold 0.5. Graph-edge recall is the share of pairs above that threshold which the candidate list contains.
 
+Why these choices. With \(b\) bands of \(r\) rows, pairs begin to collide near \((1/b)^{1/r}\). Sixteen bands of two rows sit near 0.25, below the 0.5 threshold, and exact checks remove false candidates. This is the smallest set with calibration recall at least 0.95, leaving 511 edges on 500 routes.
+
 Routes are nodes of a similarity graph. Verified Jaccard similarity of at least 0.5 is a weighted edge, and isolated routes remain. Louvain partitions the graph \cite{blondel}. Partition agreement is the adjusted Rand index \cite{hubert}. The balanced placer keeps \(F\) and penalises unrepresented communities with \(\lambda=0.25\), fixed before the held-out comparison. \(\lambda=0\) is ordinary greedy.
 
 \section{Optimization}
@@ -96,7 +102,7 @@ Every saved unweighted HiGHS run returned status optimal. At \(K=5\) and \(K=10\
 
 \section{Similarity, communities, and scale}
 
-On the uniform calibration routes, 32 permutations and 16 bands of two rows miss one exact edge. Graph-edge recall is 0.998, and the adjusted Rand index against the exact Louvain partition is 0.97. An aggressive banding misses 458 edges and the index falls to 0.09, and the counters chosen from that partition change with it.
+On the uniform calibration routes, 32 permutations and 16 bands of two rows miss one exact edge. Graph-edge recall is 0.998, and the adjusted Rand index against the exact Louvain partition is 0.97. An aggressive banding misses 458 edges and the index falls to 0.09, and the counters chosen from that partition change with it. Four bands of eight rows collide near \((1/4)^{1/8}\approx 0.84\), above 0.5, so most true edges are missed. Sixteen bands of four rows miss 92 edges (recall 0.82).
 
 \begin{figure}[H]
   \centering
@@ -107,13 +113,13 @@ On the uniform calibration routes, 32 permutations and 16 bands of two rows miss
 
 Figure~\ref{fig:lsh} compares pipelines that do not store the full pair matrix. At 10{,}000 routes, verified hashing takes 10.3 seconds and streaming exact Jaccard takes 85.3 seconds, about 8.3 times longer, in its one completed measurement. Peak tracked memory is 327~MB and 115~MB. The same memory ordering holds at 500 routes. At 10{,}000 routes, verifying candidates takes about 6.4 seconds and querying buckets about 1.0 second. These routes reuse one network.
 
-At threshold 0.5 the uniform calibration graph yields 241 communities, 178 of them singletons, with modularity 0.91. The balanced placer at \(\lambda=0.25\) lowers held-out coverage from 72.8\% to 72.4\% on uniform routes and from 69.2\% to 66.8\% on commuter-proxy routes. Both lie inside the central 90\% of 30 label shuffles, so balancing does not consistently improve held-out coverage. The case \(\lambda=0\) reproduces the ordinary greedy edge set.
+At threshold 0.5 the uniform calibration graph yields 241 communities, 178 of them singletons, with modularity 0.91. The balanced placer at \(\lambda=0.25\) lowers held-out coverage from 72.8\% to 72.4\% on uniform routes and from 69.2\% to 66.8\% on commuter-proxy routes. Both lie inside the central 90\% of 30 label shuffles, so balancing does not consistently improve held-out coverage. At \(K=10\), balancing changes one counter and represented large communities stay at 54. Held-out routes with no calibration community stay near 47\% covered. The case \(\lambda=0\) reproduces the ordinary greedy edge set.
 
 \section{When the routes change}
 
 The saved counters were chosen on shortest paths. Each directed length was then multiplied by \(\exp(0.35Z)\), and a path was kept when its detour on the original lengths was at most 15\%. The counters were not refit. Over 20 seeds, mean coverage falls from 72.8\% to 65.7\% on uniform held-out routes and from 69.2\% to 65.9\% on commuter-proxy routes.
 
-Training on the perturbed calibration routes does not close that gap. On fresh seeds, at the 15\% cap and \(K=10\), mean uniform coverage is 63.0\% for the route-choice placer and 64.1\% for pooled shortest-path greedy. The commuter-proxy means are 64.2\% and 63.2\%. The route-choice objective has no consistent gain.
+Training on the perturbed calibration routes does not close that gap. On fresh seeds, at the 15\% cap and \(K=10\), mean uniform coverage is 63.0\% for the route-choice placer and 64.1\% for pooled shortest-path greedy. The commuter-proxy means are 64.2\% and 63.2\%. The route-choice objective has no consistent gain. About 83--85\% of paths change, and coverage varies by 2--3 points across seeds, above the 1.1-point gap between placers. Refitting does not remove that loss.
 
 A new calibration sample moves the streets more than the coverage. Across 30 uniform draws, greedy at \(K=10\) uses 61 distinct segments. Mean pairwise Jaccard similarity of the sets is 0.27. Held-out coverage stays between 65.6\% and 73.6\%. Only Knippelsbro\,/\,Børsgade appears in every uniform draw and in every commuter-proxy draw (Figure~\ref{fig:stability}). A repeated street name is a different segment. The frequencies describe this sampler. They are not installation probabilities.
 
@@ -141,7 +147,7 @@ Keeping only segments tagged as dedicated cycleways leaves 107 of 1{,}047 candid
 
 \section{What the results establish}
 
-Greedy meets the certified calibration value of \(F\) at \(K=5\) and \(K=10\), and the later gaps stay below one percentage point, against a generic guarantee near 63\%. The binding limits are elsewhere: simulated shortest paths, sets that move while coverage does not, a hashing method that trades memory for speed, and a weak link to published counts.
+Greedy meets the certified calibration value of \(F\) at \(K=5\) and \(K=10\), and the later gaps stay below one percentage point, against a generic guarantee near 63\%.
 
 The supported claim is about this simulation: greedy coverage is strong and often certified, and the selected set is less stable than its coverage. It does not locate real installations.
 
@@ -157,6 +163,15 @@ The supported claim is about this simulation: greedy coverage is strong and ofte
 \end{thebibliography}
 
 \section*{Appendix. Group contributions}
-Individual contributions and the group size are not recorded in the repository. Replace this note, before upload, with one line per member: name and contribution. The limit used here is 11{,}000 characters excluding white space. A group of five may use 12{,}500.
+
+This project is a collaborative effort of five group members. All members took part in project discussions, solution design, and report writing. The individual contributions are listed below.
+\begin{itemize}
+\item Amedeo Bozzoli: Overall project framework design, data preprocessing and implementation of baseline models (K-means, random sampling), result visualization, and writing of the methodology section.
+\item Christian Deluca: Implementation of greedy algorithm and route-frequency model, parameter tuning, design of experimental setup, and writing of result analysis.
+\item Yanpei Huang: Dataset cleaning, geospatial data preprocessing, map visualization, and writing of the report opening.
+\item Chen Hou: Definition of evaluation metrics, aggregation of experimental results, comparative analysis, discussion and limitations, and full-text proofreading.
+\item Yilan Hou: Writing of the design rationale and result interpretation, verification of the reported figures against the saved result tables, LaTeX formatting, references, and character-count validation.
+\end{itemize}
+{\emergencystretch=3em All group members attended regular meetings, reviewed experimental outcomes, revised the manuscript jointly, and approved the final report. All members share responsibility for the work.\par}
 
 \end{document}

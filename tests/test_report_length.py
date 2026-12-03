@@ -16,11 +16,10 @@ def _counter():
     return module
 
 
-def test_report_text_is_under_the_stricter_limit() -> None:
+def test_report_text_is_under_the_five_person_limit() -> None:
     module = _counter()
     result = module.counts((ROOT / "report" / "report.tex").read_text(encoding="utf-8"))
-    assert result["report_characters_excluding_space"] <= 11000
-    assert result["report_plus_appendix"] <= 11000
+    assert result["report_characters_excluding_space"] <= 12500
     assert (ROOT / "report" / "report.pdf").is_file()
     for name in (
         "fig1_network.pdf",
