@@ -18,7 +18,12 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 \usepackage{fancyhdr}
-\usepackage[hidelinks]{hyperref}
+\usepackage[titles]{tocloft}
+% Space leaders keep the TOC aligned without adding dotted characters to the
+% rendered non-whitespace count used for the DTU brief.
+\renewcommand{\cftsecleader}{\hfill}
+\setcounter{tocdepth}{1}
+\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true]{hyperref}
 \usepackage{url}
 \def\UrlBreaks{\do\/\do\-\do\:\do\.}
 \definecolor{dtured}{HTML}{E4002B}
@@ -36,15 +41,29 @@
     \fill[dtured] (0,-0.19) -- (0.22,0.04) -- (1.05,0.04) -- (0.83,-0.19) -- cycle;
     \node[anchor=west,text=dtugray,font=\scriptsize\bfseries] at (1.2,0.28) {DTU};
   \end{tikzpicture}}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{CycleSense CPH}
-\fancyfoot[C]{\thepage}
-\fancyfoot[R]{\dtumark}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{front}{%
+  \fancyhf{}
+  \fancyhead[L]{CycleSense CPH}
+  \fancyhead[R]{\frontmark}
+  \fancyfoot[C]{\thepage}
+  \fancyfoot[R]{\dtumark}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0.4pt}}
+\fancypagestyle{main}{%
+  \fancyhf{}
+  \fancyhead[L]{CycleSense CPH}
+  \fancyfoot[C]{\thepage}
+  \fancyfoot[R]{\dtumark}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0.4pt}}
+\newcommand{\frontmark}{Contents}
 
-\hypersetup{pdftitle={CycleSense CPH},pdfauthor={Amedeo Bozzoli, Christian Deluca, Yanpei Huang, Chen Hou, Yilan Hou}}
+\hypersetup{
+  pdftitle={CycleSense CPH},
+  pdfauthor={Amedeo Bozzoli, Christian Deluca, Yanpei Huang, Chen Hou, Yilan Hou},
+  pdfsubject={DTU 02807 Computational Tools for Data Science},
+  pdfkeywords={bicycle counters, MinHash, LSH, Louvain, maximum coverage, Copenhagen}
+}
 
 \begin{document}
 \begin{titlepage}
@@ -84,10 +103,19 @@ December 3, 2026
 \vspace*{0.45cm}
 \end{titlepage}
 
-\setcounter{page}{1}
-\noindent\textbf{Abstract.}
+\pagestyle{front}
+\pagenumbering{roman}
+\renewcommand{\frontmark}{Contents}
+\tableofcontents
+\clearpage
+
+\renewcommand{\frontmark}{Abstract}
+\section*{Abstract}
 CycleSense links greedy maximum coverage of simulated Copenhagen bicycle routes with verified MinHash/LSH route similarity and Louvain communities. At \(K=10\), greedy covers 72.8\% of held-out uniform routes against 40.4\% for route frequency, and a mixed-integer solver certifies the greedy calibration value at \(K=5\) and \(K=10\). Verified MinHash is about 8.3 times faster than streaming exact Jaccard at 10{,}000 routes, but uses more tracked memory. Community reweighting does not raise held-out coverage. Selected streets move under new samples and route choice, and published municipal counts rank only weakly with modeled traversal. The benchmark does not identify installation sites.
 
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{main}
 \section{Problem}
 
 A counter records crossings of one physical street segment, and only a few segments can be instrumented. The questions are whether greedy coverage is near a certified optimum; whether verified MinHash/LSH preserves the similarity graph, Louvain partition, and downstream counters; whether community reweighting improves held-out coverage; and how far selected streets move under new demand, route choice, and comparison with published counts.
@@ -205,6 +233,8 @@ Across 30 uniform draws, greedy at \(K=10\) uses 61 distinct segments; mean pair
 
 \textbf{RQ4.} Confidence in particular streets should be limited. Coverage is fairly stable, but selected sets move across calibration draws and alternative routes; published AADT ranks only weakly with modeled traversal. The study supports claims about this simulation---optimization quality, computational trade-offs, and modeling limits---not installation plans.
 
+\phantomsection
+\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{9}
 \bibitem{osm} OpenStreetMap contributors. OpenStreetMap. \url{https://www.openstreetmap.org}. Data under the Open Database Licence.
 \bibitem{bbbike} BBBike. Copenhagen OpenStreetMap extract, last-modified 14 November 2026. \url{https://download.bbbike.org/osm/bbbike/Copenhagen/Copenhagen.osm.pbf}. Living file. Hash in \texttt{docs/data\_sources.md}.
@@ -216,6 +246,8 @@ Across 30 uniform draws, greedy at \(K=10\) uses 61 distinct segments; mean pair
 \bibitem{hubert} Hubert, L. and Arabie, P. (1985). Comparing partitions. \emph{Journal of Classification}, 2, 193--218.
 \end{thebibliography}
 
+\phantomsection
+\addcontentsline{toc}{section}{Appendix. Group contributions}
 \section*{Appendix. Group contributions}
 
 This project is a collaborative effort of five group members. All members took part in project discussions, solution design, and report writing. The individual contributions are listed below:
