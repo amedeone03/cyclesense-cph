@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you refer to this course project, please cite it as below."
+type: software
+title: "CycleSense CPH"
+version: "0.1.0"
+date-released: "2026-12-03"
+url: "https://github.com/amedeone03/cyclesense-cph"
+repository-code: "https://github.com/amedeone03/cyclesense-cph"
+abstract: >-
+  Simulated-route coverage and graph-aware bicycle-counter placement in central
+  Copenhagen. The study combines OpenStreetMap street infrastructure with
+  simulated origin–destination routes, MinHash/LSH route similarity, Louvain
+  communities, greedy maximum coverage, and a certified MILP benchmark.
+  Coverage figures are shares of simulated routes, not measured cyclist capture.
+authors:
+  - family-names: Bozzoli
+    given-names: Amedeo
+  - family-names: Deluca
+    given-names: Christian
+  - family-names: Huang
+    given-names: Yanpei
+  - family-names: Hou
+    given-names: Chen
+  - family-names: Hou
+    given-names: Yilan
+keywords:
+  - bicycle counters
+  - maximum coverage
+  - MinHash
+  - LSH
+  - Louvain
+  - OpenStreetMap
+  - Copenhagen
+  - DTU 02807
+license: Proprietary

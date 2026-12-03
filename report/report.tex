@@ -98,13 +98,12 @@ December 3, 2026
 \tableofcontents
 \clearpage
 
-\pagenumbering{arabic}
-\pagestyle{main}
-\phantomsection
-\addcontentsline{toc}{section}{Summary}
-\section*{Summary}
+\section*{Abstract}
 CycleSense asks where a limited number of counters on mapped Copenhagen streets would intercept simulated bicycle routes. Greedy maximum coverage is already a strong optimizer of that objective. At ten counters it covers 72.8\% of held-out uniform routes, against 40.4\% for a route-frequency ranking, and a mixed-integer solver certifies that the greedy calibration value is optimal at five and ten counters. At 10{,}000 routes, verified MinHash is about 8.3 times faster than streaming exact Jaccard. Louvain communities on this graph are fragmented, and balancing them does not raise held-out coverage. Placements move when the calibration sample or the route-choice rule changes, and published municipal bicycle counts rank only weakly with modeled traversal. The benchmark does not identify installation sites.
 
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{main}
 \section{Problem}
 
 A counter records crossings of one street segment, and only a few segments can be instrumented. The questions are how close greedy coverage comes to a certified optimum, whether MinHash and locality-sensitive hashing preserve the Louvain partition and its counters, how far those counters move under new demand and route choice, and how they compare with published counting locations.

@@ -11,9 +11,9 @@
 ![DTU 02807](https://img.shields.io/badge/DTU-02807-0B1830)
 ![Research](https://img.shields.io/badge/Study-simulation--based-17A6A1)
 
-*DTU 02807 · Computational Tools for Data Science · Autumn 2026*
+*Course project · DTU 02807 · Computational Tools for Data Science · Autumn 2026*
 
-[**Explore the notebook**](notebooks/analysis.ipynb) · [**Report**](report/report.pdf) · [**Research documentation**](docs/) · [**Reproducibility**](docs/reproducibility.md)
+[**Explore the notebook**](notebooks/analysis.ipynb) · [**Report**](report/report.pdf) · [**Documentation**](docs/README.md) · [**Reproducibility**](docs/reproducibility.md)
 
 </div>
 
@@ -194,16 +194,13 @@ The last recorded audit executed all 14 code cells in a clean Python 3.14 enviro
 
 | Resource | Purpose |
 | --- | --- |
-| [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb) | Complete executable academic walkthrough |
-| [`report/report.tex`](report/report.tex) / [`report/report.pdf`](report/report.pdf) | Course report |
-| [`docs/research_plan.md`](docs/research_plan.md) | Hypotheses, assumptions and evaluation design |
-| [`docs/m3_communities.md`](docs/m3_communities.md) | Exact Jaccard, verified LSH and Louvain |
-| [`docs/exact_optimization.md`](docs/exact_optimization.md) | Certified greedy–MILP benchmark |
-| [`docs/scalability_study.md`](docs/scalability_study.md) | Timing/memory experiment and its limitations |
-| [`docs/placement_stability.md`](docs/placement_stability.md) | Repeated calibration selection and stability |
-| [`docs/standout_extension.md`](docs/standout_extension.md) | Municipal count matching and complementary sites |
-| [`docs/municipal_redundancy.md`](docs/municipal_redundancy.md) | Leave-one-out and Shapley attribution |
-| [`docs/reproducibility.md`](docs/reproducibility.md) | Complete source, hash, and rerun protocol |
+| [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb) | Executable academic walkthrough |
+| [`report/report.pdf`](report/report.pdf) | Final course report |
+| [`docs/README.md`](docs/README.md) | Documentation index |
+| [`docs/reproducibility.md`](docs/reproducibility.md) | Seeds, hashes, and rerun protocol |
+| [`docs/data_sources.md`](docs/data_sources.md) | OSM / Trafiktal provenance |
+| [`CITATION.cff`](CITATION.cff) | Citation metadata |
+| [`NOTICE`](NOTICE) | Attribution and academic-use notice |
 
 <details>
 <summary><strong>Repository structure and optional interactive planner</strong></summary>
@@ -214,7 +211,7 @@ scripts/                    Experiment, validation and export commands
 notebooks/analysis.ipynb    Final research notebook
 notebooks/assets/           Portable validated result tables
 report/                     Course report, PDF and figures
-docs/                       Detailed methodological records
+docs/                       Documentation index and study notes
 configs/                    Parameters, seeds and provenance manifest
 snapshots/                  Frozen municipal Trafiktal (CC0)
 tests/                      Automated tests
@@ -234,6 +231,18 @@ The full saved-results consistency check is `python scripts/validate_results.py`
 
 </details>
 
+## Authors
+
+| Name | Student ID |
+| --- | --- |
+| Amedeo Bozzoli | s263443 |
+| Christian Deluca | s263020 |
+| Yanpei Huang | s252637 |
+| Chen Hou | s252675 |
+| Yilan Hou | s252752 |
+
+Group project for **DTU 02807**, Computational Tools for Data Science, Autumn 2026. Individual contributions are listed in the [report appendix](report/report.pdf).
+
 ## Data provenance and limitations
 
 | Dataset | Provenance and availability |
@@ -245,8 +254,8 @@ The full saved-results consistency check is `python scripts/validate_results.py`
 
 The pilot boundary cuts off journeys; OD pairs are sampled rather than observed; alternative routes are simulated; missing OSM cycleway tags do not establish absence of facilities; and neither high Shapley attribution nor high selection frequency proves real-world installation value. **These limitations are part of the findings, not implementation errors.**
 
-GitHub is not the DTU Learn submission. The project deadline is **4 December 2026 at 23:59**.
+GitHub hosts the public project archive. The official course hand-in is the DTU Learn submission package, not this repository alone.
 
 ---
 
-<sub>**Attribution:** OpenStreetMap contributors (ODbL) · Københavns Kommune Trafiktal (CC0). Methodological references for maximum coverage, MinHash/LSH, Louvain, and evaluation appear in the [academic report](report/report.pdf) and [analysis notebook](notebooks/analysis.ipynb).</sub>
+<sub>**Attribution:** see [`NOTICE`](NOTICE). OpenStreetMap contributors (ODbL) · Københavns Kommune Trafiktal (CC0). Cite with [`CITATION.cff`](CITATION.cff). Methodological references appear in the [academic report](report/report.pdf) and [analysis notebook](notebooks/analysis.ipynb).</sub>

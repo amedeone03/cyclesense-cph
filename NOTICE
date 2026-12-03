@@ -1,0 +1,25 @@
+CycleSense CPH
+Copyright (c) 2026 Amedeo Bozzoli, Christian Deluca, Yanpei Huang, Chen Hou, and Yilan Hou.
+
+This repository is an academic team project for DTU course 02807
+(Computational Tools for Data Science, Autumn 2026). No public open-source
+license has been selected. Reuse outside the course requires permission from
+the authors unless a licence is added later.
+
+Third-party data
+----------------
+
+OpenStreetMap street data
+  © OpenStreetMap contributors.
+  Licence: Open Database Licence (ODbL).
+  Source used in this study: BBBike Copenhagen extract.
+  https://www.openstreetmap.org
+  https://download.bbbike.org/osm/bbbike/Copenhagen/
+
+Københavns Kommune Trafiktal
+  Bicycle counting figures published by the City of Copenhagen (Bydata).
+  Licence: CC0.
+  Catalogue: https://www.opendata.dk/city-of-copenhagen/trafiktal
+  Frozen snapshot in this repository: snapshots/trafiktal-2026-11-21.csv
+
+Software dependencies remain under their respective upstream licences.
