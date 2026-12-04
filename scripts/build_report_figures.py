@@ -103,13 +103,15 @@ def _draw(axis, lines, edge_ids, color, width, zorder) -> None:
 
 def _baselines() -> list[str]:
     rows = list(csv.DictReader((ASSETS / "baselines.csv").open(newline="", encoding="utf-8")))
-    figure, axes = plt.subplots(1, 2, figsize=(7.4, 3.25), sharey=True)
+    figure, axes = plt.subplots(1, 2, figsize=(7.4, 3.55), sharey=True)
     styles = {
         "random": (GRAY, "Random"),
         "geographical_kmeans": (GOLD, "Geographic K-means"),
         "route_frequency": (GREEN, "Route frequency"),
         "greedy": (NAVY, "Greedy"),
     }
+    handles = []
+    labels = []
     for axis, scenario, title in zip(axes, ("uniform", "commuter_proxy"), ("Uniform", "Commuter proxy"), strict=True):
         for method, (color, label) in styles.items():
             subset = sorted(
@@ -117,13 +119,24 @@ def _baselines() -> list[str]:
                 for row in rows
                 if row["scenario"] == scenario and row["method"] == method
             )
-            axis.plot([item[0] for item in subset], [item[1] for item in subset], "o-", color=color, label=label, markersize=4.5)
+            (line,) = axis.plot(
+                [item[0] for item in subset],
+                [item[1] for item in subset],
+                "o-",
+                color=color,
+                label=label,
+                markersize=4.5,
+            )
+            if axis is axes[0]:
+                handles.append(line)
+                labels.append(label)
         axis.set_title(title)
         axis.set_xlabel("Counter budget K")
         axis.set_xticks([5, 10, 20, 30])
         axis.set_ylim(0, 100)
     axes[0].set_ylabel("Held-out coverage (%)")
-    axes[1].legend(frameon=False, fontsize=8)
+    figure.legend(handles, labels, loc="lower center", ncol=4, frameon=False, fontsize=8)
+    figure.tight_layout(rect=(0, 0.08, 1, 1))
     figure.savefig(OUT / "fig2_baselines.pdf")
     plt.close(figure)
     return ["notebooks/assets/baselines.csv"]
