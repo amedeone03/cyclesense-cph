@@ -1,9 +1,9 @@
 {
-  "report_characters_excluding_space": 10856,
+  "report_characters_excluding_space": 11048,
   "appendix_characters_excluding_space": 1205,
-  "report_plus_appendix": 12061,
+  "report_plus_appendix": 12253,
   "limit_group_of_four": 11000,
   "limit_group_of_five": 12500,
-  "margin_under_group_of_five": 1644,
-  "margin_if_appendix_is_included": 439
+  "margin_under_group_of_five": 1452,
+  "margin_if_appendix_is_included": 247
 }
