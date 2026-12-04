@@ -130,7 +130,7 @@ The streets are OpenStreetMap from the BBBike Copenhagen extract (last-modified 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.70\textwidth]{figures/fig1_network.pdf}
-  \caption{Indre By routing graph. Navy: uniform greedy set at \(K=10\). Orange: 26 name-verified municipal locations. Purple: segments in both sets. Mapped streets, not observed trips.}
+  \caption{Indre By routing graph. Navy: uniform greedy set at \(K=10\). Orange: 26 name-verified municipal locations. Purple: segments in both sets. Mapped streets, not observed trips. Map data \copyright\ OpenStreetMap contributors (ODbL).}
   \label{fig:map}
 \end{figure}
 
@@ -194,11 +194,11 @@ The exact uniform calibration graph has 511 similarity edges. Primary verified L
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig3_lsh.pdf}
-  \caption{Streaming exact Jaccard versus verified hashing. Memory is peak Python-tracked allocation. The 10{,}000-route streaming time is one measurement; hashed times are medians of three.}
+  \caption{Streaming exact Jaccard versus verified hashing. Runtimes are full-pipeline wall times. Memory is peak Python-tracked allocation in binary MiB. The 10{,}000-route streaming time is one measurement; hashed times are medians of three.}
   \label{fig:lsh}
 \end{figure}
 
-At 10{,}000 routes, verified hashing takes 10.3~s versus 85.3~s for streaming exact Jaccard (about \(8.3\times\); one exact timing). Peak tracked memory is 327~MB versus 115~MB: a speed--memory trade-off. Verification dominates runtime.
+At 10{,}000 routes, verified hashing takes 10.3~s versus 85.3~s for streaming exact Jaccard (about \(8.3\times\); one exact timing). Peak tracked memory is 327~MiB versus 115~MiB: a speed--memory trade-off. Verification dominates runtime.
 
 At threshold 0.5 the exact uniform graph has 241 communities (178 singletons), modularity 0.91. Reweighting at \(\lambda=0.25\) lowers held-out coverage from 72.8\% to 72.4\% (uniform) and from 69.2\% to 66.8\% (commuter proxy), both inside the central 90\% of 30 label shuffles. At \(K=10\) it changes one counter; represented large communities stay at 54; unassigned held-out coverage stays near 47\%. Detecting structure does not prove that optimizing for it improves the metrics.
 
@@ -211,7 +211,7 @@ Across 30 uniform draws, greedy at \(K=10\) uses 61 distinct segments; mean pair
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.90\textwidth]{figures/fig4_stability.pdf}
-  \caption{Uniform greedy at \(K=10\): selection frequency over 30 calibration draws of 500 routes. Each bar is one physical segment.}
+  \caption{Uniform greedy at \(K=10\): selection frequency over 30 calibration draws of 500 routes. The eight most frequently selected segments are shown.}
   \label{fig:stability}
 \end{figure}
 
@@ -239,12 +239,12 @@ Across 30 uniform draws, greedy at \(K=10\) uses 61 distinct segments; mean pair
 \begin{thebibliography}{9}
 \bibitem{osm} OpenStreetMap contributors. OpenStreetMap. \url{https://www.openstreetmap.org}. Data under the Open Database Licence.
 \bibitem{bbbike} BBBike. Copenhagen OpenStreetMap extract, last-modified 14 November 2026. \url{https://download.bbbike.org/osm/bbbike/Copenhagen/Copenhagen.osm.pbf}. Living file. Hash in \texttt{docs/data\_sources.md}.
-\bibitem{boeing} Boeing, G. (2017). OSMnx: New methods for acquiring, constructing, analyzing, and visualizing complex street networks. \emph{Computers, Environment and Urban Systems}, 65, 126--139.
+\bibitem{boeing} Boeing, G. (2025). Modeling and analyzing urban networks and amenities with OSMnx. \emph{Geographical Analysis}, 57(4), 567--577. doi:10.1111/gean.70009.
 \bibitem{trafiktal} Københavns Kommune, Bydata. Trafiktal. \url{https://www.opendata.dk/city-of-copenhagen/trafiktal}. CC0. Snapshot frozen 21 November 2026.
-\bibitem{nemhauser} Nemhauser, G.~L., Wolsey, L.~A., and Fisher, M.~L. (1978). An analysis of approximations for maximizing submodular set functions---I. \emph{Mathematical Programming}, 14, 265--294.
-\bibitem{broder} Broder, A.~Z. (1997). On the resemblance and containment of documents. \emph{Proceedings of the Compression and Complexity of Sequences 1997}, 21--29.
-\bibitem{blondel} Blondel, V.~D., Guillaume, J.-L., Lambiotte, R., and Lefebvre, E. (2008). Fast unfolding of communities in large networks. \emph{Journal of Statistical Mechanics: Theory and Experiment}, P10008.
-\bibitem{hubert} Hubert, L. and Arabie, P. (1985). Comparing partitions. \emph{Journal of Classification}, 2, 193--218.
+\bibitem{nemhauser} Nemhauser, G.~L., Wolsey, L.~A., and Fisher, M.~L. (1978). An analysis of approximations for maximizing submodular set functions---I. \emph{Mathematical Programming}, 14, 265--294. doi:10.1007/BF01588971.
+\bibitem{broder} Broder, A.~Z. (1997). On the resemblance and containment of documents. \emph{Proceedings of the Compression and Complexity of Sequences 1997}, 21--29. doi:10.1109/SEQUEN.1997.666900.
+\bibitem{blondel} Blondel, V.~D., Guillaume, J.-L., Lambiotte, R., and Lefebvre, E. (2008). Fast unfolding of communities in large networks. \emph{Journal of Statistical Mechanics: Theory and Experiment}, P10008. doi:10.1088/1742-5468/2008/10/P10008.
+\bibitem{hubert} Hubert, L. and Arabie, P. (1985). Comparing partitions. \emph{Journal of Classification}, 2, 193--218. doi:10.1007/BF01908075.
 \end{thebibliography}
 
 \phantomsection

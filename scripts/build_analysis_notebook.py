@@ -377,8 +377,8 @@ for method, label in (("streaming_exact", "Streaming exact"), ("verified_lsh", "
     axes[0].plot(subset["n_routes"], subset["median_seconds"], "o-", color=COLORS[method], label=label)
     axes[1].plot(subset["n_routes"], subset["median_peak_mb"], "o-", color=COLORS[method], label=label)
 axes[2].plot(candidates["n_routes"], candidates["n_candidates"] / 1e6, "o-", color=COLORS["verified_lsh"])
-axes[0].set_ylabel("Median seconds")
-axes[1].set_ylabel("Peak tracked memory (MB)")
+axes[0].set_ylabel("Full-pipeline seconds")
+axes[1].set_ylabel("Peak tracked memory (MiB)")
 axes[2].set_ylabel("LSH candidates (millions)")
 for axis in axes:
     axis.set_xlabel("Routes")

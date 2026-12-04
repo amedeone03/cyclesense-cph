@@ -160,13 +160,14 @@ def _lsh() -> list[str]:
         )
         axes[0].plot([item[0] for item in subset], [item[1] for item in subset], "o-", color=color, label=label)
         axes[1].plot([item[0] for item in subset], [item[2] for item in subset], "o-", color=color, label=label)
-    axes[0].set_ylabel("Median seconds")
-    axes[1].set_ylabel("Peak tracked memory (MB)")
+    axes[0].set_ylabel("Full-pipeline seconds")
+    axes[1].set_ylabel("Peak tracked memory (MiB)")
     axes[1].set_ylim(0, 400)
     for axis in axes:
         axis.set_xlabel("Routes")
         axis.set_xscale("log")
     axes[0].legend(frameon=False, fontsize=8)
+    figure.tight_layout()
     figure.savefig(OUT / "fig3_lsh.pdf")
     plt.close(figure)
     return ["notebooks/assets/fair_timing.csv"]
