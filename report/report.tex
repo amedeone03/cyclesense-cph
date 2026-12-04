@@ -51,10 +51,11 @@
   \renewcommand{\footrulewidth}{0.4pt}}
 \fancypagestyle{main}{%
   \fancyhf{}
-  \fancyhead[L]{CycleSense CPH}
+  % No running title on body pages: it sat directly above top-of-page
+  % figures (especially Figure 2) and looked like a plot header.
   \fancyfoot[C]{\thepage}
   \fancyfoot[R]{\dtumark}
-  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\headrulewidth}{0pt}
   \renewcommand{\footrulewidth}{0.4pt}}
 \newcommand{\frontmark}{Contents}
 
