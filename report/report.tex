@@ -121,11 +121,11 @@ CycleSense links greedy maximum coverage of simulated Copenhagen bicycle routes 
 
 A counter records crossings of one physical street segment, and only a few segments can be instrumented. The questions are whether greedy coverage is near a certified optimum; whether verified MinHash/LSH preserves the similarity graph, Louvain partition, and downstream counters; whether community reweighting improves held-out coverage; and how far selected streets move under new demand, route choice, and comparison with published counts.
 
-Course methods: MinHash with banding, and Louvain. Outside the course: greedy maximization of a monotone submodular coverage function, checked by an exact mixed-integer program. The contribution is not that hashing or communities beat greedy coverage. It is an integrated test of how scalable similarity and route structure interact with a nearly optimal coverage optimizer---including where they fail.
+Course methods: MinHash with banding, and Louvain. Outside the course: greedy maximization of a monotone submodular coverage function, checked by an exact mixed-integer program. The contribution is an integrated test of how scalable similarity and route structure interact with a nearly optimal coverage optimizer, including where they fail.
 
 \section{Data}
 
-The streets are OpenStreetMap from the BBBike Copenhagen extract (last-modified 14 November 2026), clipped with OSMnx~2.2 to longitudes 12.563--12.5965 and latitudes 55.6705--55.688 \cite{osm,bbbike,boeing}. The published graph has 1{,}157 routing nodes, 2{,}732 directed edges and 1{,}698 physical segments. Of these, 1{,}047 form the candidate set \(C\): length at least 15~m and not rejected by the access rules. Eligibility is not installation permission. The PBF is not in Git; reproduction uses the saved GraphML or the hashed extract in \texttt{docs/data\_sources.md} (Figure~\ref{fig:map}).
+The streets are OpenStreetMap from the BBBike Copenhagen extract (last-modified 14 November 2026), clipped with OSMnx~2.2 to longitudes 12.563--12.5965 and latitudes 55.6705--55.688 \cite{osm,bbbike,boeing}. The published graph has 1{,}157 routing nodes, 2{,}732 directed edges and 1{,}698 physical segments. Of these, 1{,}047 form the candidate set \(C\): length at least 15~m and not rejected by the access rules. Eligibility is not installation permission. The PBF is omitted from Git; see \texttt{docs/data\_sources.md} (Figure~\ref{fig:map}).
 
 \begin{figure}[H]
   \centering
@@ -136,7 +136,7 @@ The streets are OpenStreetMap from the BBBike Copenhagen extract (last-modified 
 
 Routes are shortest paths. Uniform draws place both ends inside the rectangle; commuter-proxy draws bias toward a city-hall anchor. Each scenario has route set \(R\) with 500 calibration routes (seed 42) and 250 held-out routes (seed 10049), with no shared origin--destination pairs. Each accepted draw has weight 1 (a sample weight, not a bicycle count). Counters are chosen on calibration only. The notebook is \texttt{notebooks/analysis.ipynb}.
 
-Municipal figures come from Københavns Kommune Trafiktal (CC0), frozen 21 November 2026 \cite{trafiktal}. Published bicycle AADT is the 07:00--19:00 count in both directions \(\times 1.03\). Inside the rectangle, 26 recurring counts match a physical segment by name; they are a counting programme, not a confirmed permanent-sensor inventory.
+Municipal figures come from Københavns Kommune Trafiktal (CC0), frozen 21 November 2026 \cite{trafiktal}. Published bicycle AADT is the 07:00--19:00 count in both directions \(\times 1.03\). Inside the rectangle, 26 recurring counts match a physical segment by name: a counting programme, not a permanent-sensor inventory.
 
 \section{Methods}
 
@@ -194,7 +194,7 @@ The exact uniform calibration graph has 511 similarity edges. Primary verified L
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig3_lsh.pdf}
-  \caption{Streaming exact Jaccard versus verified hashing. Runtimes are full-pipeline wall times. Memory is peak Python-tracked allocation in binary MiB. The 10{,}000-route streaming time is one measurement; hashed times are medians of three.}
+  \caption{Streaming exact Jaccard versus verified hashing. Full-pipeline wall times; peak tracked memory in binary MiB. Streaming at 10{,}000 routes is one run; hashed times are medians of three.}
   \label{fig:lsh}
 \end{figure}
 
@@ -228,11 +228,11 @@ Across 30 uniform draws, greedy at \(K=10\) uses 61 distinct segments; mean pair
 
 \textbf{RQ1.} Greedy is effective and near optimal on the defined objective: it beats the main baselines, matches certified calibration optima at \(K=5\) and \(K=10\), and leaves sub-percentage-point gaps later. Remaining uncertainty is generalization among near-optima, not solver failure.
 
-\textbf{RQ2.} Verified LSH accelerates similarity (about \(8.3\times\) at 10{,}000 routes), recovers 510 of 511 exact edges, and preserves Louvain structure at the primary setting (ARI \(\approx 0.967\)), while using more tracked memory than streaming exact Jaccard. Aggressive banding destroys that agreement and changes counters. Approximation quality must be judged downstream, not only by pair recall.
+\textbf{RQ2.} Verified LSH accelerates similarity (about \(8.3\times\) at 10{,}000 routes), recovers 510 of 511 exact edges, and preserves Louvain structure at the primary setting (ARI \(\approx 0.967\)), at higher tracked memory. Aggressive banding destroys that agreement and changes counters. Judge approximation quality downstream, not only by pair recall.
 
-\textbf{RQ3.} Community reweighting does not consistently improve held-out coverage or representation. The graph is fragmented; \(\lambda=0.25\) changes one counter at \(K=10\) and can lower coverage. That negative result is part of the contribution: detecting structure is not the same as useful structure-aware optimization.
+\textbf{RQ3.} Community reweighting does not consistently improve held-out coverage or representation. The graph is fragmented; \(\lambda=0.25\) changes one counter at \(K=10\) and can lower coverage. Detecting structure is not the same as useful structure-aware optimization.
 
-\textbf{RQ4.} Confidence in particular streets should be limited. Coverage is fairly stable, but selected sets move across calibration draws and alternative routes; published AADT ranks only weakly with modeled traversal. The study supports claims about this simulation---optimization quality, computational trade-offs, and modeling limits---not installation plans.
+\textbf{RQ4.} Confidence in particular streets should be limited. Coverage is fairly stable, but selected sets move across draws and route choice; published AADT ranks only weakly with modeled traversal. The study supports claims about this simulation, not installation plans.
 
 \phantomsection
 \addcontentsline{toc}{section}{References}
@@ -251,7 +251,7 @@ Across 30 uniform draws, greedy at \(K=10\) uses 61 distinct segments; mean pair
 \addcontentsline{toc}{section}{Appendix. Group contributions}
 \section*{Appendix. Group contributions}
 
-This project is a collaborative effort of five group members. All members took part in project discussions, solution design, and report writing. The individual contributions are listed below:
+Individual contributions:
 \begin{itemize}
 \item Amedeo Bozzoli: Overall project framework design, data preprocessing and implementation of baseline models (K-means, random sampling), result visualization, and writing of the methodology section.
 \item Christian Deluca: Implementation of greedy algorithm and route-frequency model, parameter tuning, design of experimental setup, and writing of result analysis.
@@ -259,6 +259,9 @@ This project is a collaborative effort of five group members. All members took p
 \item Chen Hou: Definition of evaluation metrics, aggregation of experimental results, comparative analysis, discussion and limitations, and full-text proofreading.
 \item Yilan Hou: Writing of the design rationale and result interpretation, verification of the reported figures against the saved result tables, LaTeX formatting, references, character-count validation, and submission packaging.
 \end{itemize}
-{\emergencystretch=3em All group members attended regular meetings, reviewed experimental outcomes, revised the manuscript jointly, and approved the final report. All members share responsibility for the work.\par}
+{\emergencystretch=3em All members attended meetings, reviewed results, revised the manuscript jointly, and approved the final report. All share responsibility for the work.\par}
+
+\section*{Declaration of generative AI use}
+The group used Cursor and ChatGPT to assist with coding, debugging, documentation and wording. Draft suggestions were reviewed, tested against unit tests and saved study tables, edited and approved by the authors, who take full responsibility for the submission.
 
 \end{document}
