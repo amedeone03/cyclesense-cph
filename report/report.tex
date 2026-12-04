@@ -112,7 +112,7 @@ December 4, 2026
 
 \renewcommand{\frontmark}{Abstract}
 \section*{Abstract}
-CycleSense links greedy maximum coverage of simulated Copenhagen bicycle routes with verified MinHash/LSH route similarity and Louvain communities. At \(K=10\), greedy covers 72.8\% of held-out uniform routes against 40.4\% for route frequency, and a mixed-integer solver certifies the greedy calibration value at \(K=5\) and \(K=10\). Verified MinHash is about 8.3 times faster than streaming exact Jaccard at 10{,}000 routes, but uses more tracked memory. Community reweighting does not raise held-out coverage. Selected streets move under new samples and route choice, and published municipal counts rank only weakly with modeled traversal. The benchmark does not identify installation sites.
+CycleSense links greedy maximum coverage of simulated Copenhagen bicycle routes with verified MinHash/LSH route similarity and Louvain communities. At \(K=10\), greedy covers 72.8\% of held-out uniform routes against 40.4\% for route frequency; a MILP certifies the greedy calibration value at \(K=5\) and \(K=10\). Verified MinHash is about 8.3 times faster than streaming exact Jaccard at 10{,}000 routes, but uses more tracked memory. Community reweighting does not raise held-out coverage. Selected streets move under new samples and route choice, and published municipal counts rank only weakly with modeled traversal. The benchmark does not identify installation sites.
 
 \clearpage
 \pagenumbering{arabic}
@@ -121,7 +121,7 @@ CycleSense links greedy maximum coverage of simulated Copenhagen bicycle routes 
 
 A counter records crossings of one physical street segment, and only a few segments can be instrumented. The questions are whether greedy coverage is near a certified optimum; whether verified MinHash/LSH preserves the similarity graph, Louvain partition, and downstream counters; whether community reweighting improves held-out coverage; and how far selected streets move under new demand, route choice, and comparison with published counts.
 
-Course methods: MinHash with banding, and Louvain. Outside the course: greedy maximization of a monotone submodular coverage function, checked by an exact mixed-integer program. The contribution is an integrated test of how scalable similarity and route structure interact with a nearly optimal coverage optimizer, including where they fail.
+Course methods are MinHash with banding and Louvain. Outside methods are monotone submodular greedy coverage and an exact MILP. The study tests how scalable similarity and route structure interact with a nearly optimal coverage optimizer, including where they fail.
 
 \section{Data}
 
@@ -158,7 +158,7 @@ x_e,y_r\in\{0,1\}.
 \end{aligned}
 \label{eq:milp}
 \end{equation}
-SciPy/HiGHS reports optimality only when the solver status is optimal.
+SciPy/HiGHS certifies a calibration optimum only when the solver status is optimal.
 
 \paragraph{Similarity, LSH, and Louvain.}
 Exact overlap is Jaccard similarity \(J(A,B)=|A\cap B|/|A\cup B|\). MinHash replaces each route set by a signature whose row-wise agreement estimates Jaccard \cite{broder}. With \(b\) bands of \(r\) rows, the idealized collision probability at similarity \(s\) is \(P_{\mathrm{candidate}}(s)=1-(1-s^r)^b\). Banding returns colliding pairs; exact Jaccard is then checked, and a pair is kept only when \(J\ge 0.5\). Graph-edge recall is the share of exact threshold pairs among candidates. Sixteen bands of two rows collide near \((1/b)^{1/r}\approx 0.25\), below the keep threshold, so verification removes false candidates. This is the smallest primary setting with calibration recall at least 0.95.
@@ -226,7 +226,7 @@ Across 30 uniform draws, greedy at \(K=10\) uses 61 distinct segments; mean pair
 
 \section{Conclusions}
 
-\textbf{RQ1.} Greedy is effective and near optimal on the defined objective: it beats the main baselines, matches certified calibration optima at \(K=5\) and \(K=10\), and leaves sub-percentage-point gaps later. Remaining uncertainty is generalization among near-optima, not solver failure.
+\textbf{RQ1.} Greedy is effective and near optimal on the calibration objective: it beats the main baselines, matches certified optima at \(K=5\) and \(K=10\), and leaves sub-percentage-point gaps later. Remaining uncertainty is held-out generalization among near-optima, not solver failure.
 
 \textbf{RQ2.} Verified LSH accelerates similarity (about \(8.3\times\) at 10{,}000 routes), recovers 510 of 511 exact edges, and preserves Louvain structure at the primary setting (ARI \(\approx 0.967\)), at higher tracked memory. Aggressive banding destroys that agreement and changes counters. Judge approximation quality downstream, not only by pair recall.
 
@@ -253,9 +253,9 @@ Across 30 uniform draws, greedy at \(K=10\) uses 61 distinct segments; mean pair
 
 Individual contributions:
 \begin{itemize}
-\item Amedeo Bozzoli: Project architecture and end-to-end pipeline; implementation of MinHash/LSH similarity, Louvain community detection and community reweighting; MILP optimality validation; OD sampling and baseline models (K-means, random); figure generation; methodology writing; and notebook/results integration.
+\item Amedeo Bozzoli: Project architecture and end-to-end pipeline; MinHash/LSH similarity, Louvain communities and community reweighting; MILP optimality validation; OD sampling and baselines (K-means, random); figure generation; methodology writing; notebook/results integration.
 \item Christian Deluca: Implementation of greedy algorithm and route-frequency model, parameter tuning, design of experimental setup, and writing of result analysis.
-\item Yanpei Huang: Dataset cleaning, geospatial data preprocessing, map visualization, and writing of introduction and related work.
+\item Yanpei Huang: Dataset cleaning, geospatial data preprocessing, map visualization, and writing of the Problem and Data framing.
 \item Chen Hou: Definition of evaluation metrics, aggregation of experimental results, comparative analysis, discussion and limitations, and full-text proofreading.
 \item Yilan Hou: Writing of the design rationale and result interpretation, verification of the reported figures against the saved result tables, LaTeX formatting, references, character-count validation, and submission packaging.
 \end{itemize}
